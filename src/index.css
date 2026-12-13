@@ -388,13 +388,14 @@ a { color: inherit; text-decoration: none; }
   border-radius: var(--radius-lg);
   width: var(--modal-width);
   max-height: 90vh;
-  overflow-y: auto;
+  overflow: hidden;
   box-shadow: var(--shadow-modal);
   display: flex;
   flex-direction: column;
 }
 
 .modal__header {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -408,9 +409,10 @@ a { color: inherit; text-decoration: none; }
   color: var(--color-dark-gray);
 }
 
-.modal__body { padding: var(--space-5) var(--space-6); flex: 1; }
+.modal__body { padding: var(--space-5) var(--space-6); flex: 0 1 auto; overflow-y: auto; }
 
 .modal__footer {
+  flex: none;
   display: flex;
   gap: var(--space-3);
   justify-content: flex-end;
@@ -1115,12 +1117,11 @@ body:has(.modal-overlay) { overflow: hidden; }
   .modal-overlay { padding: var(--space-2); }
   .modal { max-height: calc(100dvh - 16px); overscroll-behavior: contain; }
   .modal__header, .modal__footer {
-    flex: none;
     padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
   }
   .modal__title { max-height: 3lh; overflow-y: auto; }
-  .modal__body { flex: 0 1 auto; overflow-y: auto; padding: var(--space-4) var(--space-3); }
+  .modal__body { padding: var(--space-4) var(--space-3); }
   .modal__footer .btn { flex: 1 auto; min-height: 44px; padding-inline: var(--space-2); white-space: normal; }
   .preset-chip { min-height: 42px; padding: var(--space-2); }
   .color-picker, .weekday-picker { gap: var(--space-1); justify-content: space-between; }
