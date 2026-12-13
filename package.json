@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run tests/"
+    "test": "vitest run tests/",
+    "test:e2e": "playwright test",
+    "smoke": "playwright test"
   },
   "dependencies": {
     "react": "^18.3.1",

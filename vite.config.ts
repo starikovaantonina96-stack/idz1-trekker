@@ -6,10 +6,13 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: 'production-content-security-policy',
+      name: 'production-metadata',
       apply: 'build',
       transformIndexHtml() {
         return [{
+          tag: 'meta',
+          attrs: { name: 'build-sha', content: process.env.GITHUB_SHA ?? 'local' },
+        }, {
           tag: 'meta',
           attrs: {
             'http-equiv': 'Content-Security-Policy',
