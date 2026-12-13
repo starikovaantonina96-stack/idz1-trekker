@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import Modal from './Modal';
 import { useApp } from '../context';
 import type { Habit, WeekDay, HabitType } from '../types';
@@ -26,6 +26,8 @@ export default function HabitForm({ initial, onSave, onClose, nextOrder }: Props
   const isEdit = !!initial;
   const { habits } = useApp();
   const [draftId] = useState(nanoid);
+  const nameId = useId();
+  const targetId = useId();
   const inFlight = useRef(false);
   const [confirmedName, setConfirmedName] = useState<string | null>(null);
 
@@ -153,15 +155,18 @@ export default function HabitForm({ initial, onSave, onClose, nextOrder }: Props
       )}
 
       <div className="form-group">
-        <label className="form-label">Название</label>
+        <label className="form-label" htmlFor={nameId}>Название</label>
         <input
+          id={nameId}
+          aria-invalid={!!errors.name}
+          aria-describedby={errors.name ? `${nameId}-error` : undefined}
           className={`form-input${errors.name ? ' form-input--error' : ''}`}
           value={form.name}
           onChange={e => set('name', e.target.value)}
           placeholder="Например: Пить воду"
           autoFocus={!isEdit}
         />
-        {errors.name && <div className="form-error">{errors.name}</div>}
+        {errors.name && <div id={`${nameId}-error`} className="form-error">{errors.name}</div>}
       </div>
 
       <div className="form-group">
@@ -197,10 +202,13 @@ export default function HabitForm({ initial, onSave, onClose, nextOrder }: Props
 
       {form.type === 'numeric' && (
         <div className="form-group">
-          <label className="form-label">Цель</label>
+          <label className="form-label" htmlFor={targetId}>Цель</label>
           <div className="numeric-row">
             <div>
               <input
+                id={targetId}
+                aria-invalid={!!errors.targetValue}
+                aria-describedby={errors.targetValue ? `${targetId}-error` : undefined}
                 className={`form-input${errors.targetValue ? ' form-input--error' : ''}`}
                 type="number"
                 min={1}
@@ -208,7 +216,7 @@ export default function HabitForm({ initial, onSave, onClose, nextOrder }: Props
                 onChange={e => set('targetValue', e.target.value)}
                 placeholder="8"
               />
-              {errors.targetValue && <div className="form-error">{errors.targetValue}</div>}
+              {errors.targetValue && <div id={`${targetId}-error`} className="form-error">{errors.targetValue}</div>}
             </div>
             <input
               className="form-input"

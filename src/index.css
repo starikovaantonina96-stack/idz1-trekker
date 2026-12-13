@@ -12,7 +12,7 @@
   --color-gray-muted:    #ACACAC;
   --color-dark-gray:     #4D4D4D;
 
-  --font-family:          'Lato', sans-serif;
+  --font-family:          system-ui, sans-serif;
   --font-weight-light:    300;
   --font-weight-regular:  400;
   --font-weight-semibold: 600;
@@ -755,41 +755,10 @@ a { color: inherit; text-decoration: none; }
 
 .habits-list__actions { display: flex; gap: var(--space-2); }
 
-/* ── Auth ─────────────────────────────────────────────────────────── */
-.auth-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bluish);
-}
-
-.auth-card {
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-modal);
-  padding: var(--space-8);
-  width: 400px;
-}
-
-.auth-card__title {
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
-  margin-bottom: var(--space-2);
-}
-
-.auth-card__subtitle {
+.storage-note {
   font-size: var(--text-sm);
-  color: var(--color-gray-light);
-  margin-bottom: var(--space-8);
-}
-
-.auth-note {
-  font-size: var(--text-xs);
-  color: var(--color-gray-muted);
-  text-align: center;
-  margin-top: var(--space-4);
+  color: var(--color-gray);
+  margin: 0 0 var(--space-4);
 }
 
 /* ── Статистика: управление ───────────────────────────────────────── */
