@@ -1002,3 +1002,28 @@ a { color: inherit; text-decoration: none; }
 }
 
 .other-days > .day-plan { margin-top: var(--space-4); }
+
+.logout-button { margin-left: auto; }
+.nav-tab:not(.nav-tab--active), .logout-button { color: var(--color-gray); }
+.auth-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 18px;
+}
+.auth-card {
+  width: min(100%, 416px);
+  padding: clamp(20px, 5vw, 32px);
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.auth-icon { width: 44px; color: var(--color-primary); }
+.auth-card h1 { font-size: 24px; color: var(--color-dark-gray); margin: 14px 0 6px; }
+.auth-card p { line-height: 1.5; font-size: 14px; }
+.auth-card form { margin: 24px 0 20px; }
+.auth-card .form-label { font-size: 14px; }
+.auth-card .form-input, .auth-card .btn { width: 100%; min-height: 44px; font-size: 16px; }
+.auth-card .btn + .btn { margin-top: 10px; }
+.auth-card .auth-note { font-size: 13px; }
+.auth-card .form-error { color: #b42345; margin-bottom: 12px; }

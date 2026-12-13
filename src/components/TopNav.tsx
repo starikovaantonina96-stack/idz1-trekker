@@ -1,7 +1,10 @@
+import { useApp } from '../context';
+
 type Tab = 'today' | 'stats' | 'settings';
 
 interface Props {
   active: Tab;
+  onLogout: () => void;
   onChange: (tab: Tab) => void;
 }
 
@@ -11,7 +14,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'settings', label: 'Привычки' },
 ];
 
-export default function TopNav({ active, onChange }: Props) {
+export default function TopNav({ active, onChange, onLogout }: Props) {
+  const { saving } = useApp();
   return (
     <nav className="top-nav">
       <div className="top-nav__inner">
@@ -27,6 +31,7 @@ export default function TopNav({ active, onChange }: Props) {
             </button>
           ))}
         </div>
+        <button className="btn btn--ghost btn--sm logout-button" disabled={saving} onClick={onLogout}>Выйти</button>
       </div>
     </nav>
   );

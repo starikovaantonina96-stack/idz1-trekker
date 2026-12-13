@@ -44,7 +44,7 @@ export default function Settings() {
         {habit.archived ? (
           <button
             className="btn btn--outline btn--sm"
-            onClick={() => updateHabit({ ...habit, archived: false })}
+            onClick={() => updateHabit({ ...habit, archived: false }, true)}
           >
             Восстановить
           </button>

@@ -9,7 +9,7 @@ import { habitForDate, isCompleted, isScheduled } from '../stats';
 import type { Habit } from '../types';
 
 export default function Today() {
-  const { habits, entries, addHabit, loading, toggleBooleanEntry, setNumericEntry, addPortion } = useApp();
+  const { habits, entries, addHabit, toggleBooleanEntry, setNumericEntry, addPortion } = useApp();
   const [showForm, setShowForm] = useState(false);
   const [drawerHabit, setDrawerHabit] = useState<Habit | null>(null);
   const [planDate, setPlanDate] = useState<string | null>(null);
@@ -74,7 +74,7 @@ export default function Today() {
           <h1 className="page-title">Сегодня</h1>
           <p className="page-subtitle">{formatDisplayDate(today)}</p>
         </div>
-        <button className="btn btn--primary" onClick={() => setShowForm(true)} disabled={loading}>
+        <button className="btn btn--primary" onClick={() => setShowForm(true)}>
           + Добавить привычку
         </button>
       </div>
@@ -94,8 +94,7 @@ export default function Today() {
         <h2 id="today-remaining">Осталось сегодня</h2>
         {remaining.length > 0 ? renderCards(remaining, today) : (
           <p className="today-section__message">
-            {loading ? 'Загружаем привычки…'
-              : todayHabits.length > 0 ? 'Все привычки на сегодня выполнены'
+            {todayHabits.length > 0 ? 'Все привычки на сегодня выполнены'
               : habits.some(habit => !habit.archived) ? 'На сегодня нет запланированных привычек'
               : 'Добавьте первую привычку, чтобы начать'}
           </p>
