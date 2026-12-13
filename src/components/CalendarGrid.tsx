@@ -66,7 +66,7 @@ export default function CalendarGrid({ habits, entries, year, month, today, from
               <span className="calendar__sr-only">{label}</span>
               <span aria-hidden="true">{Number(date.slice(8))}</span>
               {showCount && <small aria-hidden="true">{count}</small>}
-              {date > today && planned > 0 && <small aria-hidden="true">В плане: {planned}</small>}
+              {date > today && planned > 0 && <small aria-hidden="true"><span className="cal-day__prefix">В плане: </span>{planned}</small>}
             </button>
           );
         })}

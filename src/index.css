@@ -56,7 +56,6 @@ body {
   font-size: var(--text-base);
   color: var(--color-gray);
   background: var(--color-bluish);
-  min-width: 1280px;
 }
 
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
@@ -1027,3 +1026,105 @@ a { color: inherit; text-decoration: none; }
 .auth-card .btn + .btn { margin-top: 10px; }
 .auth-card .auth-note { font-size: 13px; }
 .auth-card .form-error { color: #b42345; margin-bottom: 12px; }
+
+/* Резиновая сетка и длинные названия */
+body { min-width: 0; }
+body:has(.modal-overlay) { overflow: hidden; }
+.habits-grid, .presets-grid, .numeric-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.habit-card, .numeric-controls, .stats-calendar, .modal, .form-input { min-width: 0; }
+.habits-list__meta, .modal, .schedule-notice, .week-habit, .numeric-controls__progress {
+  overflow-wrap: anywhere;
+}
+.numeric-controls__progress { white-space: normal; }
+.form-select { max-width: 100%; }
+.habit-bar--done:hover { background: var(--habit-color, var(--color-primary)); }
+
+/* Для размера ячеек важна ширина самого календаря, в том числе рядом со сводкой. */
+.calendar__grid {
+  container: month / inline-size;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.calendar .cal-day { width: 100%; min-height: 0; }
+@container month (max-width: 520px) {
+  .cal-day__prefix { font-size: 0; }
+  .cal-day__prefix::before { content: 'пл. '; font-size: 10px; }
+  .cal-day small { font-size: 11px; }
+}
+
+@media (max-width: 940px) {
+  .top-nav__inner { gap: var(--space-4); }
+  .nav-tab { padding-inline: var(--space-3); }
+  .stats-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .stat-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .stat-cards > .page-subtitle, .stat-card:only-child { grid-column: 1 / -1; }
+  .stat-card { padding: var(--space-4); }
+  .habit-card { padding: var(--space-4); gap: var(--space-3); }
+  .btn-portion, .date-nav__btn { width: 40px; height: 40px; }
+  .numeric-controls__progress { min-height: 40px; }
+  .btn--sm { min-height: 38px; padding-inline: var(--space-3); }
+  .form-input, .form-select, .day-picker { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  .top-nav { height: auto; padding: var(--space-2) var(--space-3) 0; }
+  .top-nav__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-2);
+  }
+  .top-nav__logo { font-size: 16px; }
+  .top-nav__inner .logout-button { grid-column: 2; grid-row: 1; min-height: 38px; }
+  .top-nav__tabs { grid-column: 1 / -1; grid-row: 2; gap: 0; }
+  .nav-tab { flex: 1; padding: var(--space-3) var(--space-1); font-size: 14px; }
+  .nav-tab:not(.nav-tab--active) { color: var(--color-gray); }
+  .page { padding: var(--space-4) var(--space-3) var(--space-8); }
+  .page-header, .stats-controls { margin-bottom: var(--space-4); gap: var(--space-3); }
+  .habits-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .habit-card__name, .habits-list__name { white-space: normal; overflow-wrap: anywhere; }
+  .habits-list__item { flex-direction: column; align-items: stretch; padding: var(--space-4); gap: var(--space-3); }
+  .habits-list__meta { margin-top: var(--space-1); line-height: 1.4; }
+  .habits-list__actions { flex-wrap: wrap; gap: var(--space-1); }
+  .habits-list__actions .btn { flex: 1; padding-inline: var(--space-2); }
+  .habits-list__actions .btn--ghost { color: var(--color-gray); background: var(--color-bluish); }
+  .error-banner { width: min(440px, 94%); gap: var(--space-2); padding: var(--space-3); }
+}
+
+@media (max-width: 600px) {
+  .page-header { flex-direction: column; align-items: stretch; }
+  .page-header .btn, .other-days > .btn { width: 100%; min-height: 44px; }
+  .habit-card, .habits-list__item, .calendar { padding: var(--space-3); }
+  .stats-controls .form-select, .period-tabs { width: 100%; }
+  .period-tab { flex: 1 auto; padding: var(--space-2); min-height: 40px; }
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .stat-card:first-of-type { grid-column: 1 / -1; }
+  .stat-card__value { font-size: 30px; }
+  .calendar__header { margin-bottom: var(--space-2); }
+  .calendar__header .btn, .date-nav__btn { font-size: 22px; min-width: 40px; }
+  .calendar__grid { gap: 2px; }
+  .calendar .cal-day { gap: 0; }
+  .day-plan > .calendar__header { flex-direction: column; gap: var(--space-2); }
+  .date-nav { width: 100%; justify-content: space-between; gap: var(--space-1); }
+  .day-picker { min-width: 0; min-height: 40px; }
+  .week-day__header, .week-habit { flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+  .week-day__header h3, .week-days .week-habit__name { flex-basis: 100%; }
+  .week-habit__name { flex-basis: 40%; }
+  .month-overview__button { grid-template-columns: 1fr auto; gap: var(--space-1); }
+  .month-overview__button span:last-child { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+
+  /* В длинной форме прокручиваются поля, а кнопки сохранения остаются доступны. */
+  .modal-overlay { padding: var(--space-2); }
+  .modal { max-height: calc(100dvh - 16px); overscroll-behavior: contain; }
+  .modal__header, .modal__footer {
+    flex: none;
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+  }
+  .modal__title { max-height: 3lh; overflow-y: auto; }
+  .modal__body { flex: 0 1 auto; overflow-y: auto; padding: var(--space-4) var(--space-3); }
+  .modal__footer .btn { flex: 1 auto; min-height: 44px; padding-inline: var(--space-2); white-space: normal; }
+  .preset-chip { min-height: 42px; padding: var(--space-2); }
+  .color-picker, .weekday-picker { gap: var(--space-1); justify-content: space-between; }
+  .color-swatch { width: min(32px, 11%); height: auto; aspect-ratio: 1; }
+  .weekday-btn { width: min(40px, 13%); height: auto; aspect-ratio: 1; }
+  .repeat-presets .btn { flex: 1 auto; padding-inline: var(--space-2); }
+}
