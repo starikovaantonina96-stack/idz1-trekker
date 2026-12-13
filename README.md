@@ -2,7 +2,7 @@
 
 React 18, TypeScript, Vite и IndexedDB. Создайте привычку, отмечайте выполнение или прибавляйте порции к числовой цели. В разделе «Статистика» видны календарь, процент выполнения и серии. Дизайн адаптирован для компьютера и телефона.
 
-**Открыть сайт** можно по ссылке на окружение `github-pages` в разделе Deployments репозитория. В [истории выпусков](../../actions/workflows/pages.yml) выберите успешный запуск и откройте ссылку из задачи «Публикация на GitHub Pages».
+[Открыть трекер](https://starikovaantonina96-stack.github.io/idz1-trekker/) · [Запуски GitHub Actions](https://github.com/starikovaantonina96-stack/idz1-trekker/actions/workflows/pages.yml)
 
 ## Как проверить за минуту
 
@@ -36,11 +36,10 @@ npm run test:e2e
 
 `npm test` запускает Vitest без браузеров. Сборка проверяет TypeScript и создаёт `dist`. Playwright сам поднимает локальный сервер на порту 4175 с этой сборкой. Отдельно открыть её можно через `npm run preview`. В Linux при необходимости установите браузеры командой `npx playwright install --with-deps chromium webkit`.
 
-Для проверки опубликованной версии скопируйте HTTPS-адрес сайта с завершающим слешем из задачи публикации. В macOS или Linux выполните команды ниже, вставив адрес по запросу.
+Для проверки опубликованной версии в macOS или Linux выполните команду ниже.
 
 ```sh
-read -r SMOKE_URL
-SMOKE_URL="$SMOKE_URL" npm run smoke
+SMOKE_URL=https://starikovaantonina96-stack.github.io/idz1-trekker/ npm run smoke
 ```
 
 На сайте проверяется создание профиля, отметка и повторный вход. Используются случайные данные в изолированном контексте Playwright. Внешний аккаунт и секреты не нужны. Для сверки с текущим коммитом добавьте перед командой `npm run smoke` переменную `GITHUB_SHA=$(git rev-parse HEAD)`. Переменные задаются в оболочке, файл .env не нужен.
